@@ -39,10 +39,10 @@
   <rect x="16" y="142" width="388" height="152" rx="4" fill="#faf9f6" stroke="#b72e24" stroke-width="1.5" stroke-dasharray="6 3"/>
   <rect x="32" y="156" width="138" height="22" rx="3" fill="#faf9f6" stroke="#b72e24" stroke-width="1"/>
   <text x="101" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#b72e24">CONTROLS</text>
-  <text x="32" y="200" font-size="15" font-weight="700" fill="#242520">Access &amp; Approval Gates</text>
-  <text x="32" y="222" font-size="13.5" fill="#5c5c55">• Allowlist &amp; audit log   • Rate limiting</text>
+  <text x="32" y="200" font-size="15" font-weight="700" fill="#242520">Access &amp; Approval Controls</text>
+  <text x="32" y="222" font-size="13.5" fill="#5c5c55">• Allowlist &amp; audit log · Rate limiting</text>
   <text x="32" y="242" font-size="13.5" fill="#5c5c55">• Confirmation before multi-step plans</text>
-  <text x="32" y="262" font-size="13.5" fill="#5c5c55">• Sandboxed code tools   • Daily budget</text>
+  <text x="32" y="262" font-size="13.5" fill="#5c5c55">• Sandboxed code tools · Daily budget</text>
   <text x="32" y="282" font-size="13.5" font-weight="600" fill="#b72e24">Human in the loop: recommends, person decides</text>
 
   <!-- Connector 2 -> 3 -->

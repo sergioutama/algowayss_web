@@ -23,7 +23,7 @@ People reach Jancuk through ordinary messaging apps. Instead of asking team memb
 
 ## How it works
 
-The architecture separates two kinds of project records—formal documents and informal chat—into distinct indexes, merges their results without a separate reranking step, and routes questions between language models based on complexity.
+The design keeps two kinds of project record, formal documents and informal chat, in separate indexes, and merges what each returns before a language model writes the answer.
 
 ![Jancuk architecture: people message Jancuk behind access controls; Jancuk routes models, merges semantic document search and keyword chat search, and cites sources.](/assets/images/blog/jancuk-rag-agent-for-project-management/jancuk-architecture.svg)
 
@@ -40,20 +40,30 @@ To generate an answer, Jancuk routes between a small and a large language model,
 
 Three architectural choices shape how the assistant behaves:
 
-- Grounded answers that name their sources: Language models can produce fluent text that drifts from the record. Rather than promising automated fact-checking, the design grounds each prompt in retrieved passages labelled with their source document names and returns that source list with the answer. Naming the sources makes verification fast for the person reading the reply.
-- Model routing by complexity: Routing between a small and a large language model keeps routine single-source lookups lightweight while reserving larger model capacity for questions that span several documents.
-- Two kinds of search, merged with document priority: Formal project documents and informal chat behave differently. Semantic search over the document index handles phrasing that shifts across drafts, because two sections may describe the same governance concept in different words. Keyword search over the chat index handles exact terms, names, and short references that appear in conversation. Merging both lists, with documents weighted higher, lets chat context supplement the formal records.
+- **Answers you can check.** Language models can produce fluent text that drifts from the record. Rather than promising automated fact-checking, the design grounds each prompt in retrieved passages labelled with their source document names and returns that source list with the answer. Naming the sources makes verification fast for the person reading the reply.
+- **Simple questions stay light.** Routing between a small and a large language model keeps simple single-source lookups lightweight while reserving larger model capacity for questions that span several documents.
+- **The formal record comes first.** Formal project documents and informal chat behave differently. Semantic search over the document index handles phrasing that shifts across drafts, because two sections may describe the same governance concept in different words. Keyword search over the chat index handles exact terms, names, and short references that appear in conversation. Merging both lists, with documents weighted higher, lets chat context supplement the formal records.
 
 ## Keeping people in control
 
 On a project for a regulated client, convenience without clear boundaries creates unnecessary risk. The design places explicit operational and human controls around who can reach the assistant, what tools it can run, and how decisions are made:
 
-- Allowlist and audit log: Only approved senders may message the assistant. Requests from anyone outside the allowlist are dropped and recorded in an audit log.
-- Rate limiting: Message volume is capped.
-- Confirmation before multi-step plans: When a request involves a multi-step plan, the assistant pauses for explicit human confirmation before executing the steps.
-- Sandboxed code tools: Any code-reading or editing tools are confined to a separate, sandboxed working copy.
-- Daily model budget: A daily budget caps the number of model calls.
-- Human in the loop: Jancuk recommends options, and a person decides what to act on.
+- **Allowlist and audit log.** Only approved senders may message the assistant. Requests from anyone outside the allowlist are dropped and recorded in an audit log.
+- **Rate limiting.** The number of messages the assistant accepts is capped.
+- **Confirmation before multi-step plans.** When a request involves a multi-step plan, the assistant pauses for explicit human confirmation before executing the steps.
+- **Sandboxed code tools.** Any code-reading or editing tools are confined to a separate, sandboxed working copy.
+- **Daily model budget.** A daily budget caps the number of model calls.
+- **Human in the loop.** Jancuk recommends options, and a person decides what to act on.
+
+## What a setup like this needs
+
+The pattern does not depend on a particular product. A project that wants something similar needs five things:
+
+- A document repository that is reasonably organised, and permission to index it. Check the project's confidentiality terms first.
+- An index over those documents.
+- An assistant placed where the team already talks, behind a list of who may use it.
+- Answers that name their sources, so checking an answer takes one click and not a search.
+- Human confirmation for anything beyond answering a question, and a cap on how much the assistant may spend.
 
 ## Work with us
 
