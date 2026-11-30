@@ -62,7 +62,7 @@ The pattern does not depend on a particular product. A project that wants someth
 - A document repository that is reasonably organised, and permission to index it. Check the project's confidentiality terms first.
 - An index over those documents.
 - An assistant placed where the team already talks, behind a list of who may use it.
-- Answers that name their sources, so checking an answer takes one click and not a search.
+- Answers that name their sources, so checking an answer means opening the named document, not searching for it.
 - Human confirmation for anything beyond answering a question, and a cap on how much the assistant may spend.
 
 ## Work with us
