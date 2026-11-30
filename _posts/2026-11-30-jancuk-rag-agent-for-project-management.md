@@ -1,25 +1,25 @@
 ---
 layout: post
-title: "Jancuk: Designing a Retrieval-Grounded Assistant for Architecture Projects"
+title: "Jancuk: A RAG Assistant for Long, Document-Heavy Projects"
 date: 2026-11-30
 category: Blog
-description: "Reference architecture for Jancuk, an in-house retrieval-grounded chat assistant designed for document-heavy data and information architecture projects."
-excerpt: "How we designed Jancuk, an in-house chat assistant that retrieves from project documents and team chats, cites its sources, and keeps people in control."
+description: "How Jancuk, our in-house RAG assistant, is designed to let a project team ask questions of its own documents and chats, see the sources behind each answer, and stay in control."
+excerpt: "Long projects bury their own decisions in documents and chat. Jancuk is our design for an assistant that answers from the project's own records, names its sources, and leaves the decisions to people."
 ---
 
 ## The problem
 
-Multi-month architecture engagements accumulate material long before final deliverables are written. On a data and information architecture project for a national financial regulator, the challenge is rarely a shortage of records. It is finding and checking answers quickly across all the places project knowledge settles.
+A long project forgets what it has decided. Months in, someone asks a simple question: what did we agree about this definition, and where is it written? The answer exists. It sits in a scope document, was refined in a later draft, and was qualified in a group chat some weeks after that. Finding it means opening folders, scrolling back through chat history, and usually interrupting the senior person who remembers where to look.
 
-Across drafting cycles and reviews, scope details, governance rules, and working decisions spread across shared project files and fast-moving team chats. A definition agreed in one document gets refined in another and debated in a group thread weeks later. Searching folders by filename breaks down once a project spans well over a hundred files, and scrolling through chat history to verify a detail takes senior time away from architecture work.
+On a data and information architecture project for a national financial regulator, the shortage was never records. Scope details, governance rules and working decisions were spread across well over a hundred shared project files and fast-moving team chats. Searching folders by filename stops working at that size, and checking a detail by hand takes senior time away from architecture work.
 
-We wanted a design that lets people ask plain questions in the flow of work and verify every answer against the underlying records.
+Jancuk is our design for that problem: an AI assistant placed on top of the project's document repository and reached from the chat the team already uses. It uses retrieval-augmented generation (RAG), which means it looks up passages in the project's own records before it writes an answer. It is designed to do three things: answer plain questions in the flow of work, name the documents each answer was drawn from so a person can check it, and leave every decision with a person.
 
 ## What Jancuk is
 
-Jancuk is an in-house chat assistant running on our own infrastructure. It is a general-purpose assistant that serves several workstreams, and this post describes its project-facing design for a document-heavy architecture engagement.
+Jancuk is an in-house chat assistant that we built and run ourselves. It is a general-purpose assistant that serves several workstreams; this post describes the design of its project-facing side, for a document-heavy architecture engagement. It is a design note: it explains how the assistant is put together and why, and it does not report usage figures or results.
 
-People reach Jancuk through ordinary messaging apps. Instead of asking team members to switch to a separate search portal, the assistant sits inside the same chat channels where questions naturally come up. Behind the messaging interface, it connects to a retrieval layer scoped to the project's documents and conversation history, and it suggests follow-up steps for a person to review.
+People reach Jancuk through ordinary messaging apps. Instead of asking team members to switch to a separate search portal, the assistant sits inside the same chat channels where questions naturally come up. Behind the messaging interface, it connects to a retrieval layer over the project's documents and conversation history, and it suggests follow-up steps for a person to review.
 
 ## How it works
 
@@ -29,12 +29,12 @@ The architecture separates two kinds of project records—formal documents and i
 
 At the retrieval layer, Jancuk draws from two sources:
 
-- Project documents: roughly 140 shared project files indexed for semantic search.
+- Project documents: the project's shared files, well over a hundred of them, indexed for semantic search.
 - Chat history: team conversation history indexed for keyword search using full-text matching.
 
 When a question arrives, the assistant queries both indexes and merges the two result lists into a single ranked context. Project documents are prioritised above chat history so formal specifications carry more weight than passing remarks. There is no separate reranking model between retrieval and answer generation; ranking relies directly on the merged result order and source priority.
 
-To generate an answer, Jancuk routes between a small language model and a large language model depending on the complexity of the question. The choice depends on how complex the question is. Every answer names the source documents it used, allowing any reader to open the referenced file and check the wording directly.
+To generate an answer, Jancuk routes between a small and a large language model, depending on how complex the question is. Answers come back with the names of the source documents they were drawn from, so a reader can open the file and check the wording directly.
 
 ## Design choices
 
@@ -52,9 +52,9 @@ On a regulatory architecture project, convenience without clear boundaries creat
 - Rate limiting: Message volume is capped.
 - Confirmation before multi-step plans: When a request involves a multi-step plan, the assistant pauses for explicit human confirmation before executing the steps.
 - Sandboxed code tools: Any code-reading or editing tools are confined to a separate, sandboxed working copy.
-- Daily model budget: A daily budget caps model calls so automated or repeated queries cannot exhaust capacity unexpectedly.
+- Daily model budget: A daily budget caps the number of model calls.
 - Human in the loop: Jancuk recommends options, and a person decides what to accept, edit, or send.
 
 ## Work with us
 
-If you are running a document-heavy transformation or regulatory reporting programme and want practical knowledge tooling that keeps people in control, we would be glad to talk. [Get in touch](/#contact).
+If your programme has outgrown its folder structure, the same pattern can sit on top of your own document repository: an index of your documents, an assistant your team can ask in the flow of work, answers that name their sources, and controls that keep people in charge. If you would like to explore what that would look like for your project, we would be glad to talk. [Get in touch](/#contact).
