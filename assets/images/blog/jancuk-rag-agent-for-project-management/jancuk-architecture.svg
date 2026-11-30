@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 692" width="880" height="692" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">Jancuk Project AI Assistant Architecture</title>
-  <desc id="diagram-desc">Architecture diagram showing the Project Team interacting via Team Group Chat with Jancuk (Project AI Assistant), bounded by Human Review, a Feature Kill Switch, and a Send Approval Gate, backed by a Hybrid Search RAG Retrieval Layer over an Embedded Vector Database fed by a Project Knowledge Index and Team Memory Layers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 750" width="420" height="750" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Jancuk Reference Architecture</title>
+  <desc id="diagram-desc">Vertical architecture diagram showing People and Messaging connecting through Access and Approval Controls to Jancuk, which routes between small and large models, names source documents, and queries Merged Results from a Semantic Document Index and a Keyword Chat Index.</desc>
 
   <defs>
     <style>
@@ -23,124 +23,70 @@
   </defs>
 
   <!-- Canvas background -->
-  <rect x="0" y="0" width="880" height="692" fill="#faf9f6"/>
+  <rect x="0" y="0" width="420" height="750" fill="#faf9f6"/>
 
-  <!-- Tier 1: People & Channel -->
-  <rect x="32" y="20" width="366" height="80" rx="4" fill="#faf9f6" stroke="#242520" stroke-width="1"/>
-  <text x="50" y="45" font-size="15" font-weight="700" fill="#242520">Project Team</text>
-  <text x="50" y="67" font-size="13" fill="#5c5c55">Consultants &amp; engagement lead</text>
-  <text x="50" y="86" font-size="13" fill="#5c5c55">Asks questions, verifies answers, sets rules</text>
+  <!-- Tier 1: People & Messaging -->
+  <rect x="16" y="16" width="388" height="88" rx="4" fill="#faf9f6" stroke="#242520" stroke-width="1.2"/>
+  <text x="32" y="42" font-size="15.5" font-weight="700" fill="#242520">People &amp; Messaging</text>
+  <text x="32" y="65" font-size="13.5" fill="#5c5c55">Team reaches assistant via messaging apps</text>
+  <text x="32" y="86" font-size="13.5" fill="#5c5c55">Asks questions, checks sources, decides</text>
 
-  <line x1="400" y1="60" x2="480" y2="60" stroke="#242520" stroke-width="1.25" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
-  <text x="440" y="50" text-anchor="middle" font-size="13" fill="#5c5c55">interacts</text>
+  <!-- Connector 1 -> 2 -->
+  <line x1="210" y1="106" x2="210" y2="140" stroke="#242520" stroke-width="1.25" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
+  <text x="222" y="128" font-size="13" fill="#5c5c55">messages &amp; replies</text>
 
-  <rect x="482" y="20" width="366" height="80" rx="4" fill="#faf9f6" stroke="#242520" stroke-width="1"/>
-  <text x="500" y="45" font-size="15" font-weight="700" fill="#242520">Team Group Chat</text>
-  <text x="500" y="67" font-size="13" fill="#5c5c55">Questions, routing rules, voice notes</text>
-  <text x="500" y="86" font-size="13" fill="#5c5c55">Shared channel for requests &amp; replies</text>
+  <!-- Tier 2: Access & Approval Controls (Human Gate) -->
+  <rect x="16" y="142" width="388" height="152" rx="4" fill="#faf9f6" stroke="#b72e24" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <rect x="32" y="156" width="138" height="22" rx="3" fill="#faf9f6" stroke="#b72e24" stroke-width="1"/>
+  <text x="101" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#b72e24">HUMAN CONTROLS</text>
+  <text x="32" y="200" font-size="15" font-weight="700" fill="#242520">Access &amp; Approval Gates</text>
+  <text x="32" y="222" font-size="13.5" fill="#5c5c55">• Allowlist &amp; audit log   • Rate limiting</text>
+  <text x="32" y="242" font-size="13.5" fill="#5c5c55">• Confirmation before multi-step plans</text>
+  <text x="32" y="262" font-size="13.5" fill="#5c5c55">• Sandboxed code tools   • Daily budget</text>
+  <text x="32" y="282" font-size="13.5" font-weight="600" fill="#b72e24">Human in the loop: recommends, person decides</text>
 
-  <!-- Tier 1 -> Tier 2 Connectors -->
-  <line x1="142" y1="102" x2="142" y2="136" stroke="#b72e24" stroke-width="1.25" marker-end="url(#arrow-accent)"/>
-  <text x="152" y="124" font-size="13" fill="#b72e24">governs &amp; verifies</text>
+  <!-- Connector 2 -> 3 -->
+  <line x1="210" y1="296" x2="210" y2="330" stroke="#b72e24" stroke-width="1.25" marker-start="url(#arrow-accent-start)" marker-end="url(#arrow-accent)"/>
+  <text x="222" y="318" font-size="13" fill="#b72e24">approved requests</text>
 
-  <line x1="532" y1="102" x2="532" y2="136" stroke="#242520" stroke-width="1.25" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
-  <text x="542" y="124" font-size="13" fill="#5c5c55">prompts &amp; replies</text>
+  <!-- Tier 3: Jancuk (Chat Assistant) -->
+  <rect x="16" y="332" width="388" height="128" rx="4" fill="#f0efeb" stroke="#b72e24" stroke-width="1.5"/>
+  <rect x="32" y="346" width="96" height="22" rx="3" fill="#b72e24"/>
+  <text x="80" y="361" text-anchor="middle" font-size="13" font-weight="700" fill="#faf9f6">ASSISTANT</text>
+  <text x="32" y="392" font-size="16" font-weight="700" fill="#242520">Jancuk</text>
+  <text x="32" y="413" font-size="14" font-weight="600" fill="#5c5c55">Chat Assistant — Model Routing</text>
+  <text x="32" y="434" font-size="13.5" fill="#5c5c55">Small or large model by complexity</text>
+  <text x="32" y="452" font-size="13.5" font-weight="600" fill="#b72e24">Answers name source documents</text>
 
-  <!-- Tier 2: Human Approval Gates + Agent Core -->
-  <!-- Left: Human Review & Feature Kill Switch -->
-  <rect x="32" y="138" width="220" height="154" rx="4" fill="#faf9f6" stroke="#b72e24" stroke-width="1.5" stroke-dasharray="6 3"/>
-  <rect x="46" y="152" width="104" height="22" rx="3" fill="#faf9f6" stroke="#b72e24" stroke-width="1"/>
-  <text x="98" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#b72e24">HUMAN GATE</text>
-  <text x="46" y="195" font-size="14" font-weight="700" fill="#242520">Human Review &amp;</text>
-  <text x="46" y="213" font-size="14" font-weight="700" fill="#242520">Feature Kill Switch</text>
-  <text x="46" y="237" font-size="13" fill="#5c5c55">Team verifies answers</text>
-  <text x="46" y="255" font-size="13" fill="#5c5c55">against source files</text>
-  <text x="46" y="277" font-size="13" font-weight="600" fill="#b72e24">Lead can disable features</text>
+  <!-- Connector 3 -> 4 -->
+  <line x1="210" y1="462" x2="210" y2="496" stroke="#242520" stroke-width="1.25" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
+  <text x="222" y="484" font-size="13" fill="#5c5c55">queries &amp; source citations</text>
 
-  <line x1="254" y1="215" x2="294" y2="215" stroke="#b72e24" stroke-width="1.25" marker-start="url(#arrow-accent-start)" marker-end="url(#arrow-accent)"/>
-  <text x="274" y="204" text-anchor="middle" font-size="13" fill="#b72e24">review</text>
+  <!-- Tier 4: Merged Results -->
+  <rect x="16" y="498" width="388" height="84" rx="4" fill="#f0efeb" stroke="#242520" stroke-width="1.2"/>
+  <text x="32" y="524" font-size="15" font-weight="700" fill="#242520">Merged Results</text>
+  <text x="32" y="547" font-size="13.5" fill="#5c5c55">Project documents prioritised above chat</text>
+  <text x="32" y="568" font-size="13.5" fill="#5c5c55">Single ranked list · No reranking step</text>
 
-  <!-- Center: Agent Core -->
-  <rect x="296" y="138" width="288" height="154" rx="4" fill="#f0efeb" stroke="#b72e24" stroke-width="1.5"/>
-  <rect x="312" y="152" width="108" height="22" rx="3" fill="#b72e24"/>
-  <text x="366" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#faf9f6">AGENT CORE</text>
-  <text x="312" y="197" font-size="16" font-weight="700" fill="#242520">Jancuk</text>
-  <text x="312" y="216" font-size="13.5" font-weight="600" fill="#5c5c55">Project AI Assistant</text>
-  <text x="312" y="240" font-size="13" fill="#242520">Runs on our own infrastructure</text>
-  <text x="312" y="259" font-size="13" fill="#5c5c55">Answers questions, searches records,</text>
-  <text x="312" y="277" font-size="13" fill="#5c5c55">and drafts client replies</text>
+  <!-- Connectors 5 -> 4 -->
+  <line x1="109" y1="618" x2="109" y2="584" stroke="#242520" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
+  <text x="119" y="606" font-size="13" fill="#5c5c55">semantic</text>
 
-  <line x1="586" y1="215" x2="626" y2="215" stroke="#b72e24" stroke-width="1.25" marker-end="url(#arrow-accent)"/>
-  <text x="606" y="204" text-anchor="middle" font-size="13" fill="#b72e24">drafts</text>
+  <line x1="311" y1="618" x2="311" y2="584" stroke="#242520" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
+  <text x="321" y="606" font-size="13" fill="#5c5c55">keyword</text>
 
-  <!-- Right: Send Approval Gate -->
-  <rect x="628" y="138" width="220" height="154" rx="4" fill="#faf9f6" stroke="#b72e24" stroke-width="1.5" stroke-dasharray="6 3"/>
-  <rect x="642" y="152" width="104" height="22" rx="3" fill="#faf9f6" stroke="#b72e24" stroke-width="1"/>
-  <text x="694" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#b72e24">HUMAN GATE</text>
-  <text x="642" y="197" font-size="14" font-weight="700" fill="#242520">Send Approval Gate</text>
-  <text x="642" y="222" font-size="13" fill="#5c5c55">Lead reviews drafted</text>
-  <text x="642" y="240" font-size="13" fill="#5c5c55">client replies before send</text>
-  <rect x="642" y="255" width="192" height="25" rx="3" fill="#f0efeb" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="738" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="#242520">Approved → Outbound Send</text>
+  <!-- Tier 5: Two Indexes -->
+  <!-- Left: Document Index -->
+  <rect x="16" y="620" width="186" height="112" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1.2"/>
+  <text x="30" y="646" font-size="15" font-weight="700" fill="#242520">Document Index</text>
+  <text x="30" y="669" font-size="13.5" font-weight="600" fill="#b72e24">Semantic search</text>
+  <text x="30" y="692" font-size="13.5" fill="#5c5c55">~140 project files</text>
+  <text x="30" y="713" font-size="13" fill="#5c5c55">Embedded vector DB</text>
 
-  <!-- Tier 2 -> Tier 3 Connector -->
-  <line x1="440" y1="294" x2="440" y2="330" stroke="#242520" stroke-width="1.25" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
-  <text x="452" y="317" font-size="13" fill="#5c5c55">queries &amp; ranked context</text>
-
-  <!-- Tier 3: RAG Retrieval Layer -->
-  <rect x="32" y="332" width="816" height="116" rx="4" fill="#f0efeb" stroke="#242520" stroke-width="1"/>
-  <text x="48" y="358" font-size="15" font-weight="700" fill="#242520">RAG Retrieval Layer — Hybrid Search</text>
-  <rect x="622" y="340" width="210" height="24" rx="3" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="727" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="#5c5c55">Embedded Vector Database</text>
-
-  <rect x="48" y="374" width="216" height="60" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="64" y="399" font-size="14" font-weight="700" fill="#242520">Semantic Search</text>
-  <text x="64" y="420" font-size="13" fill="#5c5c55">Vector similarity</text>
-
-  <text x="280" y="410" text-anchor="middle" font-size="16" font-weight="700" fill="#242520">+</text>
-
-  <rect x="296" y="374" width="216" height="60" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="312" y="399" font-size="14" font-weight="700" fill="#242520">Lexical Search</text>
-  <text x="312" y="420" font-size="13" fill="#5c5c55">Full-text keyword search</text>
-
-  <line x1="514" y1="404" x2="546" y2="404" stroke="#242520" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
-
-  <rect x="548" y="374" width="284" height="60" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="564" y="399" font-size="14" font-weight="700" fill="#242520">Reciprocal Rank Fusion (RRF)</text>
-  <text x="564" y="420" font-size="13" fill="#5c5c55">Merges &amp; ranks both result sets</text>
-
-  <!-- Tier 3 -> Tier 4 Connectors -->
-  <line x1="230" y1="486" x2="230" y2="450" stroke="#242520" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
-  <text x="240" y="473" font-size="13" fill="#5c5c55">indexes &amp; retrieves</text>
-
-  <line x1="650" y1="486" x2="650" y2="450" stroke="#242520" stroke-width="1.25" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
-  <text x="660" y="473" font-size="13" fill="#5c5c55">indexes &amp; reads</text>
-
-  <!-- Tier 4: Knowledge & Memory Sources -->
-  <!-- Left Column: Project Knowledge Index -->
-  <rect x="32" y="488" width="396" height="184" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1.2"/>
-  <text x="50" y="514" font-size="15" font-weight="700" fill="#242520">Project Knowledge Index</text>
-  <rect x="298" y="497" width="114" height="23" rx="3" fill="#f0efeb" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="355" y="513" text-anchor="middle" font-size="13" font-weight="600" fill="#5c5c55">Overnight Sync</text>
-  <line x1="50" y1="529" x2="412" y2="529" stroke="#d6d4cc" stroke-width="1"/>
-
-  <text x="50" y="553" font-size="13.5" font-weight="700" fill="#242520">•  Shared Project Documents</text>
-  <text x="65" y="572" font-size="13" fill="#5c5c55">Daily incremental, weekly full refresh</text>
-  <text x="50" y="603" font-size="13.5" font-weight="700" fill="#242520">•  Meeting Transcripts &amp; Minutes</text>
-  <text x="50" y="634" font-size="13.5" font-weight="700" fill="#242520">•  Chat History &amp; Transcribed Voice Notes</text>
-
-  <!-- Right Column: Team Memory Layers -->
-  <rect x="452" y="488" width="396" height="184" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1.2"/>
-  <text x="470" y="514" font-size="15" font-weight="700" fill="#242520">Team Memory Layers</text>
-  <rect x="700" y="497" width="132" height="23" rx="3" fill="#f0efeb" stroke="#d6d4cc" stroke-width="1"/>
-  <text x="766" y="513" text-anchor="middle" font-size="13" font-weight="600" fill="#5c5c55">Curated Memory</text>
-  <line x1="470" y1="529" x2="832" y2="529" stroke="#d6d4cc" stroke-width="1"/>
-
-  <text x="470" y="553" font-size="13.5" font-weight="700" fill="#242520">•  Project Vault</text>
-  <text x="485" y="572" font-size="13" fill="#5c5c55">"What just happened": decisions, plans, session notes</text>
-  <text x="485" y="591" font-size="13" font-weight="600" fill="#b72e24">Human-approved durable writes</text>
-
-  <text x="470" y="620" font-size="13.5" font-weight="700" fill="#242520">•  Curated Wiki</text>
-  <text x="485" y="639" font-size="13" fill="#5c5c55">"What X means": version-controlled,</text>
-  <text x="485" y="657" font-size="13" fill="#5c5c55">lint-checked concepts</text>
+  <!-- Right: Chat Index -->
+  <rect x="218" y="620" width="186" height="112" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1.2"/>
+  <text x="232" y="646" font-size="15" font-weight="700" fill="#242520">Chat Index</text>
+  <text x="232" y="669" font-size="13.5" font-weight="600" fill="#242520">Keyword search</text>
+  <text x="232" y="692" font-size="13.5" fill="#5c5c55">Chat history</text>
+  <text x="232" y="713" font-size="13" fill="#5c5c55">Full-text index</text>
 </svg>
