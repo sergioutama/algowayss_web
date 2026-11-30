@@ -11,13 +11,13 @@ excerpt: "Long projects bury their own decisions in documents and chat. Jancuk i
 
 A long project forgets what it has decided. Months in, someone asks a simple question: what did we agree about this definition, and where is it written? The answer exists. It sits in a scope document, was refined in a later draft, and was qualified in a group chat some weeks after that. Finding it means opening folders, scrolling back through chat history, and usually interrupting the senior person who remembers where to look.
 
-On a data and information architecture project for a national financial regulator, the shortage was never records. Scope details, governance rules and working decisions were spread across well over a hundred shared project files and fast-moving team chats. Searching folders by filename stops working at that size, and checking a detail by hand takes senior time away from architecture work.
+On a data and information architecture project for a public-sector client in financial services, the shortage was never records. Scope details, governance rules and working decisions were spread across well over a hundred shared project files and fast-moving team chats. Searching folders by filename stops working at that size, and checking a detail by hand takes senior time away from architecture work.
 
 Jancuk is our design for that problem: an AI assistant placed on top of the project's document repository and reached from the chat the team already uses. It uses retrieval-augmented generation (RAG), which means it looks up passages in the project's own records before it writes an answer. It is designed to do three things: answer plain questions in the flow of work, name the documents each answer was drawn from so a person can check it, and leave every decision with a person.
 
 ## What Jancuk is
 
-Jancuk is an in-house chat assistant that we built and run ourselves. It is a general-purpose assistant that serves several workstreams; this post describes the design of its project-facing side, for a document-heavy architecture engagement. It is a design note: it explains how the assistant is put together and why, and it does not report usage figures or results.
+Jancuk is an in-house chat assistant that we built and run ourselves. It is a general-purpose assistant that serves several workstreams; this post describes the design of its project-facing side, for a document-heavy architecture engagement. This is a design note: it explains how the assistant is put together and why, and it does not report usage figures or results.
 
 People reach Jancuk through ordinary messaging apps. Instead of asking team members to switch to a separate search portal, the assistant sits inside the same chat channels where questions naturally come up. Behind the messaging interface, it connects to a retrieval layer over the project's documents and conversation history, and it suggests follow-up steps for a person to review.
 
@@ -46,14 +46,14 @@ Three architectural choices shape how the assistant behaves:
 
 ## Keeping people in control
 
-On a regulatory architecture project, convenience without clear boundaries creates unnecessary risk. The design places explicit operational and human controls around who can reach the assistant, what tools it can run, and how decisions are made:
+On a project for a regulated client, convenience without clear boundaries creates unnecessary risk. The design places explicit operational and human controls around who can reach the assistant, what tools it can run, and how decisions are made:
 
 - Allowlist and audit log: Only approved senders may message the assistant. Requests from anyone outside the allowlist are dropped and recorded in an audit log.
 - Rate limiting: Message volume is capped.
 - Confirmation before multi-step plans: When a request involves a multi-step plan, the assistant pauses for explicit human confirmation before executing the steps.
 - Sandboxed code tools: Any code-reading or editing tools are confined to a separate, sandboxed working copy.
 - Daily model budget: A daily budget caps the number of model calls.
-- Human in the loop: Jancuk recommends options, and a person decides what to accept, edit, or send.
+- Human in the loop: Jancuk recommends options, and a person decides what to act on.
 
 ## Work with us
 
