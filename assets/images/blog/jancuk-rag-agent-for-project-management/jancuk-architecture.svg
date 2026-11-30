@@ -81,7 +81,7 @@
   <text x="30" y="646" font-size="15" font-weight="700" fill="#242520">Document Index</text>
   <text x="30" y="669" font-size="13.5" font-weight="600" fill="#b72e24">Semantic search</text>
   <text x="30" y="692" font-size="13.5" fill="#5c5c55">~140 project files</text>
-  <text x="30" y="713" font-size="13" fill="#5c5c55">Embedded vector DB</text>
+  <text x="30" y="713" font-size="13" fill="#5c5c55">Indexed by meaning</text>
 
   <!-- Right: Chat Index -->
   <rect x="218" y="620" width="186" height="112" rx="4" fill="#faf9f6" stroke="#d6d4cc" stroke-width="1.2"/>
