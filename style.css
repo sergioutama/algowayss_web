@@ -129,6 +129,7 @@ nav a:hover, .text-link:hover, .foot a:hover, .entry a:hover { color: var(--red)
 .entry h2 span { font: 400 22px var(--sans); color: var(--red); }
 .article-date { margin-top: 45px; }
 .prose p { margin: 20px 0; max-width: 65ch; }
+.prose img { max-width: 100%; height: auto; }
 .verify-page .entry p + p, .verify-page .entry .text-link { margin-top: 16px; }
 .verify-page .key-fingerprint {
   margin: 18px 0 22px;
