@@ -1,0 +1,416 @@
+---
+layout: post
+title: "After PSAK 118: where should your classification logic live?"
+date: 2026-12-07
+category: Blog
+description: "PSAK 118 (IFRS 18) takes effect on 1 January 2027 and changes how the income statement is presented. A guide for finance heads on where the classification logic for regulator reporting should sit."
+excerpt: "PSAK 118 changes how the income statement is presented from 1 January 2027, and regulator reports are likely to follow. Should the new classification live in your ledger, in your mappings, or somewhere in between?"
+---
+<div class="psak118">
+      <div class="prose">
+
+        <h2>What PSAK 118 is</h2>
+        <p>On 28 May 2025, Indonesia's accounting standards board, DSAK IAI, ratified PSAK 118, the local adoption of IFRS 18 <em>Presentation and Disclosure in Financial Statements</em>. It takes effect on 1 January 2027 and replaces PSAK 201. It applies to entities reporting under SAK Umum, the full IFRS-based standards: typically listed companies, state-owned enterprises and other entities with public accountability.</p>
+        <p>PSAK 118 does not change how anything is recognised or measured. Profit stays the same. What changes is how it is presented and explained.</p>
+
+        <h2>Why the standard changed</h2>
+        <p>PSAK 201 left three gaps. It defined no structure for the income statement and no "operating profit", so two companies could be hard to compare. Measures chosen by management, such as adjusted EBITDA, sat outside the financial statements, unreconciled and unaudited. And broad grouping let material items disappear into <em>lainnya</em> ("other").</p>
+        <p>PSAK 118 answers each one. Income and expenses fall into five categories: operating, investing, financing, income tax and discontinued operations. Two new subtotals are required: operating profit, and profit before financing and income tax. Management-defined performance measures (UKTM, <em>ukuran kinerja tetapan manajemen</em>) must be disclosed in the notes and reconciled to a defined subtotal. And there are principles for when to combine items and when to separate them.</p>
+        <p>The aim is comparability, transparency and more trust in the numbers. That is useful to investors, and just as useful to supervisors.</p>
+      </div>
+
+      <figure class="figure-block">
+        <div class="figure-frame">
+          <svg viewBox="0 0 820 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-title fig1-desc">
+            <title id="fig1-title">Income statement before and after PSAK 118</title>
+            <desc id="fig1-desc">Stylised comparison showing PSAK 201 with flexible order and no defined operating profit alongside PSAK 118 with five fixed categories and two required subtotals.</desc>
+
+            <!-- Left Panel: PSAK 201 -->
+            <rect x="16" y="16" width="372" height="408" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="16" y="16" width="372" height="48" rx="8" fill="#f1f5f9"/>
+            <rect x="16" y="54" width="372" height="10" fill="#f1f5f9"/>
+            <line x1="16" y1="64" x2="388" y2="64" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="34" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1a202c">PSAK 201 (Before)</text>
+            <text x="370" y="45" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#64748b">Flexible order</text>
+
+            <rect x="34" y="82" width="336" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="48" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1a202c">Revenue &amp; income lines</text>
+            <text x="48" y="118" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">No mandatory category boundaries</text>
+
+            <rect x="34" y="138" width="336" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <text x="48" y="162" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#64748b">No defined "operating profit"</text>
+
+            <rect x="34" y="188" width="336" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="48" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1a202c">Broad "Other" (lainnya) buckets</text>
+            <text x="48" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Material items can be grouped together</text>
+
+            <rect x="34" y="244" width="336" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="48" y="264" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1a202c">Finance, tax &amp; discontinued lines</text>
+            <text x="48" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Presentation varies across companies</text>
+
+            <rect x="34" y="302" width="336" height="36" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+            <text x="48" y="325" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1a202c">Profit for the year</text>
+            <text x="356" y="325" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#4a5568">Same bottom line</text>
+
+            <rect x="34" y="352" width="336" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="48" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#4a5568">Management measures (e.g. adj. EBITDA)</text>
+            <text x="48" y="392" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Outside financial statements · unreconciled</text>
+
+            <!-- Center Arrow -->
+            <line x1="395" y1="220" x2="423" y2="220" stroke="#64748b" stroke-width="2"/>
+            <polygon points="421,215 430,220 421,225" fill="#64748b"/>
+
+            <!-- Right Panel: PSAK 118 -->
+            <rect x="434" y="16" width="370" height="408" rx="8" fill="#ffffff" stroke="#1b5e63" stroke-width="1.5"/>
+            <rect x="434" y="16" width="370" height="48" rx="8" fill="#eef6f6"/>
+            <rect x="434" y="54" width="370" height="10" fill="#eef6f6"/>
+            <line x1="434" y1="64" x2="804" y2="64" stroke="#b4d5d7" stroke-width="1"/>
+            <text x="452" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#134448">PSAK 118 (After)</text>
+            <text x="786" y="45" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1b5e63">5 categories · 2 subtotals</text>
+
+            <rect x="452" y="78" width="334" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="466" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1a202c">1. Operating</text>
+
+            <rect x="452" y="114" width="334" height="30" rx="4" fill="#eef6f6" stroke="#1b5e63" stroke-width="1.4"/>
+            <text x="466" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#134448">Subtotal: Operating profit</text>
+            <text x="774" y="134" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1b5e63">Required</text>
+
+            <rect x="452" y="150" width="334" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="466" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1a202c">2. Investing</text>
+
+            <rect x="452" y="186" width="334" height="30" rx="4" fill="#eef6f6" stroke="#1b5e63" stroke-width="1.4"/>
+            <text x="466" y="206" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#134448">Subtotal: Profit before financing &amp; tax</text>
+            <text x="774" y="206" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1b5e63">Required</text>
+
+            <rect x="452" y="222" width="334" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="466" y="241" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1a202c">3. Financing</text>
+
+            <rect x="452" y="255" width="162" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="464" y="274" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1a202c">4. Income tax</text>
+
+            <rect x="622" y="255" width="164" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="632" y="274" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1a202c">5. Discontinued ops</text>
+
+            <rect x="452" y="302" width="334" height="36" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+            <text x="466" y="325" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1a202c">Profit for the year</text>
+            <text x="774" y="325" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#4a5568">Unchanged</text>
+
+            <rect x="452" y="352" width="334" height="54" rx="5" fill="#eef6f6" stroke="#b4d5d7" stroke-width="1.2"/>
+            <text x="466" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#134448">Notes: UKTM + disaggregation rules</text>
+            <text x="466" y="392" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1b5e63">Reconciled to defined subtotals · clearer grouping</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">Figure 1. Stylised income statement structure under PSAK 201 and PSAK 118. Profit stays the same; presentation, subtotals and disaggregation change.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Why regulators are likely to follow</h2>
+        <p>What follows is our reading, not an announcement. New DSAK IAI standards usually flow into financial regulation, because regulators gain from them: more detailed, consistent data shows more accurately where income comes from and what condition the industry is really in. We therefore expect the Financial Services Authority (OJK), Bank Indonesia (BI), the Indonesia Stock Exchange (IDX, or BEI) and the tax authority (DJP) to adapt their reporting, though probably not all at once.</p>
+        <p>The public evidence is thin, and it is mostly about the capital market. A public accounting technical alert in July 2025 noted that PSAK 118 may require changes to OJK rules such as Bapepam-LK VIII.G.7, on financial reporting by public companies, and SEOJK 25/SEOJK.04/2021, for securities companies. As of December 2026, public sources show no final regulator instrument on PSAK 118, though commentary suggests OJK is reviewing its issuer reporting rules. For banks, PwC noted in February 2026 that it remains an open question how ratios such as net interest margin (NIM) should be calculated once income is split by category. IDX can be expected to update its reporting requirements and XBRL taxonomy. For DJP we have seen nothing specific.</p>
+      </div>
+
+      <figure class="figure-block">
+        <div class="figure-frame">
+          <svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-title fig2-desc">
+            <title id="fig2-title">From standard to your reports</title>
+            <desc id="fig2-desc">Diagram showing DSAK IAI PSAK 118 connected by dashed arrows marked likely to adapt to OJK, BI, IDX (BEI), and DJP, and then to the filer's reports.</desc>
+
+            <!-- Left: Standard box -->
+            <rect x="20" y="96" width="184" height="118" rx="8" fill="#eef6f6" stroke="#1b5e63" stroke-width="1.6"/>
+            <text x="112" y="136" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#134448">DSAK IAI</text>
+            <text x="112" y="158" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#134448">PSAK 118</text>
+            <text x="112" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1b5e63">Ratified 28 May 2025</text>
+            <text x="112" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1b5e63">Effective 1 Jan 2027</text>
+
+            <!-- Dashed label top -->
+            <text x="278" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">Dashed lines = likely to adapt (not announced)</text>
+
+            <!-- Dashed lines left -> regulators -->
+            <path d="M 204 134 C 260 134, 270 68, 336 68" fill="none" stroke="#1b5e63" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <polygon points="334,63 343,68 334,73" fill="#1b5e63"/>
+
+            <path d="M 204 148 C 260 148, 270 126, 336 126" fill="none" stroke="#1b5e63" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <polygon points="334,121 343,126 334,131" fill="#1b5e63"/>
+
+            <path d="M 204 162 C 260 162, 270 184, 336 184" fill="none" stroke="#1b5e63" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <polygon points="334,179 343,184 334,189" fill="#1b5e63"/>
+
+            <path d="M 204 176 C 260 176, 270 242, 336 242" fill="none" stroke="#1b5e63" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <polygon points="334,237 343,242 334,247" fill="#1b5e63"/>
+
+            <!-- Center: 4 Regulators -->
+            <rect x="346" y="45" width="196" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="362" y="73" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">OJK</text>
+            <text x="528" y="73" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1b5e63">likely to adapt</text>
+
+            <rect x="346" y="103" width="196" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="362" y="131" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">BI</text>
+            <text x="528" y="131" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1b5e63">likely to adapt</text>
+
+            <rect x="346" y="161" width="196" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="362" y="189" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">IDX (BEI)</text>
+            <text x="528" y="189" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1b5e63">likely to adapt</text>
+
+            <rect x="346" y="219" width="196" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="362" y="247" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">DJP</text>
+            <text x="528" y="247" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1b5e63">likely to adapt</text>
+
+            <!-- Dashed lines regulators -> filer's reports -->
+            <path d="M 542 68 C 584 68, 594 128, 628 128" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <polygon points="626,123 635,128 626,133" fill="#64748b"/>
+
+            <path d="M 542 126 C 584 126, 594 146, 628 146" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <polygon points="626,141 635,146 626,151" fill="#64748b"/>
+
+            <path d="M 542 184 C 584 184, 594 164, 628 164" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <polygon points="626,159 635,164 626,169" fill="#64748b"/>
+
+            <path d="M 542 242 C 584 242, 594 182, 628 182" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <polygon points="626,177 635,182 626,187" fill="#64748b"/>
+
+            <!-- Right: Filer's reports -->
+            <rect x="638" y="84" width="164" height="142" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.5"/>
+            <text x="720" y="114" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1a202c">The filer's reports</text>
+            <line x1="654" y1="126" x2="786" y2="126" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="656" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#4a5568">· OJK reports</text>
+            <text x="656" y="168" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#4a5568">· BI reports</text>
+            <text x="656" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#4a5568">· IDX XBRL filing</text>
+            <text x="656" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#4a5568">· DJP tax return</text>
+
+            <text x="444" y="290" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Regulators are likely to adapt on different timelines, not all at once.</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">Figure 2. Expected path from PSAK 118 to regulatory reporting. Dashed lines mark anticipated adaptation rather than announced instruments.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>The grey areas are shrinking, in both directions</h2>
+        <p>Each kind of reporting has its own pull. On the capital market, a listed company naturally wants to look worth investing in, which creates a pull toward flattering performance measures. PSAK 118 narrows that room by requiring every UKTM to be reconciled. In supervisory and tax reporting, the pull runs the other way, toward leaving items in "other". PSAK 118 narrows that room through disaggregation.</p>
+        <p>Supervisory and tax reports also carry regulatory weight, so more detail naturally gives supervisors more to look at. The grey areas are simply getting smaller, on both sides.</p>
+
+        <h2>How reports are prepared today</h2>
+        <p>In practice, most filers follow a similar path. Core banking or ERP feeds the general ledger and chart of accounts, which produce a trial balance. From there, a separate mapping per regulator, in spreadsheets or a vendor reporting module, produces the BI reports, the OJK reports, the IDX XBRL filing and the DJP tax return. The mappings are often maintained separately, sometimes by different teams.</p>
+        <p>PSAK 118 lands on two levels. The first is the chart of accounts. A company may need to split interest income between operating (customer receivables) and investing (cash placements). For a bank or multifinance company, lending interest is generally operating, but income from investment portfolios calls for judgement. Foreign exchange differences must be classified by the activity that caused them, and the interest cost of employee benefits moves to financing. The second level is every mapping, at once. Comparative figures must also be restated, and older ledgers often lack the detail.</p>
+      </div>
+
+      <figure class="figure-block">
+        <div class="figure-frame">
+          <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-title fig3-desc">
+            <title id="fig3-title">Today's reporting pipeline and where PSAK 118 hits</title>
+            <desc id="fig3-desc">Pipeline from core banking or ERP through general ledger and chart of accounts, trial balance, and four separate mappings to BI, OJK, IDX, and DJP reports, highlighting chart of accounts and every mapping as the two impact points.</desc>
+
+            <!-- Stage 1: Core banking / ERP -->
+            <rect x="16" y="108" width="128" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="80" y="140" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="650" fill="#1a202c">Core banking</text>
+            <text x="80" y="158" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="650" fill="#1a202c">or ERP</text>
+
+            <line x1="144" y1="144" x2="172" y2="144" stroke="#64748b" stroke-width="1.6"/>
+            <polygon points="170,139 179,144 170,149" fill="#64748b"/>
+
+            <!-- Stage 2: General ledger & Chart of Accounts (Hit 1) -->
+            <rect x="180" y="98" width="154" height="92" rx="6" fill="#eef6f6" stroke="#1b5e63" stroke-width="2"/>
+            <circle cx="198" cy="98" r="12" fill="#1b5e63"/>
+            <text x="198" y="102.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+            <text x="257" y="136" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#134448">General ledger &amp;</text>
+            <text x="257" y="154" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#134448">chart of accounts</text>
+            <text x="257" y="175" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1b5e63">PSAK 118 hit #1</text>
+
+            <line x1="334" y1="144" x2="362" y2="144" stroke="#64748b" stroke-width="1.6"/>
+            <polygon points="360,139 369,144 360,149" fill="#64748b"/>
+
+            <!-- Stage 3: Trial balance -->
+            <rect x="370" y="112" width="108" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="424" y="140" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="650" fill="#1a202c">Trial</text>
+            <text x="424" y="158" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="650" fill="#1a202c">balance</text>
+
+            <!-- Fan out lines to 4 mappings -->
+            <path d="M 478 130 C 496 130, 500 54, 522 54" fill="none" stroke="#64748b" stroke-width="1.4"/>
+            <path d="M 478 139 C 496 139, 500 114, 522 114" fill="none" stroke="#64748b" stroke-width="1.4"/>
+            <path d="M 478 149 C 496 149, 500 174, 522 174" fill="none" stroke="#64748b" stroke-width="1.4"/>
+            <path d="M 478 158 C 496 158, 500 234, 522 234" fill="none" stroke="#64748b" stroke-width="1.4"/>
+
+            <!-- Stage 4: Four separate mappings enclosure (Hit 2) -->
+            <rect x="514" y="22" width="166" height="246" rx="8" fill="#eef6f6" fill-opacity="0.55" stroke="#1b5e63" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <circle cx="532" cy="22" r="12" fill="#1b5e63"/>
+            <text x="532" y="26.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+            <text x="604" y="27" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#134448">PSAK 118 hit #2</text>
+
+            <rect x="526" y="36" width="142" height="40" rx="5" fill="#ffffff" stroke="#1b5e63" stroke-width="1.2"/>
+            <text x="597" y="61" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1a202c">BI mapping</text>
+
+            <rect x="526" y="96" width="142" height="40" rx="5" fill="#ffffff" stroke="#1b5e63" stroke-width="1.2"/>
+            <text x="597" y="121" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1a202c">OJK mapping</text>
+
+            <rect x="526" y="156" width="142" height="40" rx="5" fill="#ffffff" stroke="#1b5e63" stroke-width="1.2"/>
+            <text x="597" y="181" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1a202c">IDX mapping</text>
+
+            <rect x="526" y="216" width="142" height="40" rx="5" fill="#ffffff" stroke="#1b5e63" stroke-width="1.2"/>
+            <text x="597" y="241" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1a202c">DJP mapping</text>
+
+            <!-- Arrows to 4 reports -->
+            <line x1="668" y1="56" x2="696" y2="56" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="694,52 702,56 694,60" fill="#64748b"/>
+
+            <line x1="668" y1="116" x2="696" y2="116" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="694,112 702,116 694,120" fill="#64748b"/>
+
+            <line x1="668" y1="176" x2="696" y2="176" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="694,172 702,176 694,180" fill="#64748b"/>
+
+            <line x1="668" y1="236" x2="696" y2="236" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="694,232 702,236 694,240" fill="#64748b"/>
+
+            <!-- Stage 5: 4 Reports -->
+            <rect x="704" y="36" width="140" height="40" rx="5" fill="#ffffff" stroke="#1a202c" stroke-width="1.3"/>
+            <text x="774" y="61" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="650" fill="#1a202c">BI reports</text>
+
+            <rect x="704" y="96" width="140" height="40" rx="5" fill="#ffffff" stroke="#1a202c" stroke-width="1.3"/>
+            <text x="774" y="121" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="650" fill="#1a202c">OJK reports</text>
+
+            <rect x="704" y="156" width="140" height="40" rx="5" fill="#ffffff" stroke="#1a202c" stroke-width="1.3"/>
+            <text x="774" y="181" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="650" fill="#1a202c">IDX XBRL filing</text>
+
+            <rect x="704" y="216" width="140" height="40" rx="5" fill="#ffffff" stroke="#1a202c" stroke-width="1.3"/>
+            <text x="774" y="241" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="650" fill="#1a202c">DJP tax return</text>
+
+            <!-- Bottom Legend -->
+            <rect x="16" y="290" width="828" height="54" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+            <circle cx="38" cy="317" r="10" fill="#1b5e63"/>
+            <text x="38" y="321" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">1</text>
+            <text x="56" y="321" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#1a202c"><tspan font-weight="650">Chart of accounts:</tspan> new splits (e.g. interest, FX by activity)</text>
+
+            <circle cx="448" cy="317" r="10" fill="#1b5e63"/>
+            <text x="448" y="321" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">2</text>
+            <text x="466" y="321" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#1a202c"><tspan font-weight="650">Every mapping:</tspan> separate spreadsheets or vendor modules</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">Figure 3. Today's reporting pipeline and the two points where PSAK 118 hits: (1) the chart of accounts and (2) every regulator mapping.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Three scenarios, one conclusion</h2>
+      </div>
+
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <div class="scenario-body">
+            <span class="scenario-title">Regulators adopt together.</span>
+            One large rebuild of every mapping.
+          </div>
+          <div class="scenario-foot">More work</div>
+        </div>
+        <div class="scenario-card">
+          <div class="scenario-body">
+            <span class="scenario-title">Regulators adopt at different times.</span>
+            We think this is the most realistic. For a period, some reports use the new format and some the old, all from the same ledger.
+          </div>
+          <div class="scenario-foot">More work</div>
+        </div>
+        <div class="scenario-card">
+          <div class="scenario-body">
+            <span class="scenario-title">Regulators do not adopt.</span>
+            Two views are maintained permanently: PSAK 118 for the audited statements, the old format for regulators.
+          </div>
+          <div class="scenario-foot">More work</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>In every case there is more work. Only the kind of work differs.</p>
+
+        <h2>Where should the classification logic live?</h2>
+        <p>The usual framing, core system versus reporting layer, is too narrow. There are three positions.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th>Advantages</th>
+              <th>Drawbacks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>At the source: new accounts and posting rules in core banking or ERP</td>
+              <td>One truth for every report; clean audit trail</td>
+              <td>Slowest and most expensive; touches daily operations</td>
+            </tr>
+            <tr>
+              <td>In the middle: enriching data in the warehouse or sub-ledgers</td>
+              <td>Often already holds product or counterparty codes; core left alone</td>
+              <td>Another layer to govern and reconcile to the ledger</td>
+            </tr>
+            <tr>
+              <td>In the reporting layer: mapping rules applied when reports are produced</td>
+              <td>Fastest to change; flexible for each regulator</td>
+              <td>Rules can drift between reports; cannot add detail that was never recorded</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figure-block">
+        <div class="figure-frame">
+          <svg viewBox="0 0 820 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig4-title fig4-desc">
+            <title id="fig4-title">The classification logic spectrum and deciding test</title>
+            <desc id="fig4-desc">Horizontal spectrum showing three neutral positions—at the source, in the middle, and in the reporting layer—above a callout box with the deciding test: does the data already carry the attribute PSAK 118 needs?</desc>
+
+            <!-- Horizontal spectrum track -->
+            <line x1="145" y1="74" x2="675" y2="74" stroke="#cbd5e1" stroke-width="3"/>
+            <polygon points="148,69 138,74 148,79" fill="#94a3b8"/>
+            <polygon points="672,69 682,74 672,79" fill="#94a3b8"/>
+
+            <!-- Neutral Position 1 -->
+            <rect x="24" y="26" width="236" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="142" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">At the source</text>
+            <text x="142" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#4a5568">Core banking or ERP</text>
+            <text x="142" y="96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">New accounts &amp; posting rules</text>
+
+            <!-- Neutral Position 2 -->
+            <rect x="292" y="26" width="236" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="410" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">In the middle</text>
+            <text x="410" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#4a5568">Warehouse or sub-ledgers</text>
+            <text x="410" y="96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Enriching existing codes</text>
+
+            <!-- Neutral Position 3 -->
+            <rect x="560" y="26" width="236" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="678" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1a202c">In the reporting layer</text>
+            <text x="678" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#4a5568">When reports are produced</text>
+            <text x="678" y="96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Mapping rules per regulator</text>
+
+            <!-- Deciding Test Callout -->
+            <rect x="24" y="152" width="772" height="140" rx="8" fill="#eef6f6" stroke="#1b5e63" stroke-width="1.5"/>
+            <text x="410" y="180" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="0.06em" fill="#1b5e63">THE DECIDING TEST (ITEM BY ITEM)</text>
+            <text x="410" y="206" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#134448">Does the data already carry the attribute PSAK 118 needs?</text>
+
+            <rect x="64" y="226" width="320" height="46" rx="6" fill="#ffffff" stroke="#b4d5d7" stroke-width="1.3"/>
+            <text x="224" y="254" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="650" fill="#134448">Yes  →  Handled downstream</text>
+
+            <rect x="436" y="226" width="320" height="46" rx="6" fill="#ffffff" stroke="#b4d5d7" stroke-width="1.3"/>
+            <text x="596" y="254" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="650" fill="#134448">No  →  Upstream change unavoidable</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">Figure 4. Three positions on the classification spectrum and the item-by-item deciding test.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>The test, item by item, is simple: does the data already carry the attribute PSAK 118 needs? If it does, the item can be handled downstream. If it does not, some upstream change is unavoidable, because a mapping cannot invent data the ledger never held.</p>
+        <p>The contrast with PSAK 71 (IFRS 9) helps. That standard changed measurement, so it needed changes close to the core. PSAK 118 changes presentation, so more of it can plausibly sit downstream. Most filers will end up with a mix.</p>
+
+        <h2>A place to start</h2>
+        <p>With PSAK 118 effective from 1 January 2027, a useful first step is an inventory: for each regulator report, which PSAK 118 attributes does your data already carry, and which are missing? That effective date is now only weeks away, and comparative figures for the prior year must be restated in the new format, so the inventory is urgent. Finance, IT and the auditor should look at that list together.</p>
+      </div>
+
+      <footer class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>DSAK IAI, PSAK 118 <em>Penyajian dan Pengungkapan dalam Laporan Keuangan</em> (ratified 28 May 2025)</li>
+          <li>Accounting Technical Alert, "PSAK 118: Redefining financial performance reporting", July 2025</li>
+          <li>PwC Indonesia, <a href="https://www.pwc.com/id/en/publications/assurance/practical-challenges-in-applying-psak-118.pdf" target="_blank" rel="noopener noreferrer">"Practical challenges in applying PSAK 118"</a>, February 2026</li>
+          <li>KPMG Indonesia, <a href="https://kpmg.com/id/en/insights/2025/09/id-psak-118-in-a-lens.html" target="_blank" rel="noopener noreferrer">"PSAK 118 in a Lens"</a>, September 2025</li>
+          <li>Sentary Consulting, <a href="https://sentary-consulting.com/blog/psak-118-penyajian-pengungkapan-laporan-keuangan.html" target="_blank" rel="noopener noreferrer">"PSAK 118: Perubahan Besar Format Laporan Laba Rugi Mulai 2027"</a>, July 2026</li>
+        </ul>
+      </footer>
+</div>
