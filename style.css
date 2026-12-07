@@ -220,3 +220,30 @@ nav a:hover, .text-link:hover, .foot a:hover, .entry a:hover { color: var(--red)
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* PSAK 118 post: figures, scenario cards, comparison table, sources */
+.psak118 h2 { margin: 56px 0 8px; }
+.psak118 .figure-block { margin: 32px 0 36px; }
+.psak118 .figure-frame { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 20px; }
+.psak118 .figure-frame svg { display: block; width: 100%; height: auto; }
+.psak118 .figure-caption { margin: 10px 4px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.psak118 .scenario-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+.psak118 .scenario-card { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+.psak118 .scenario-body { padding: 18px 18px 16px; font-size: 15px; line-height: 1.58; color: var(--muted); }
+.psak118 .scenario-title { display: block; margin-bottom: 8px; font-weight: 600; color: var(--ink); }
+.psak118 .scenario-foot { padding: 9px 18px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--red); }
+.psak118 .table-wrap { margin: 24px 0 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.psak118 table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 1.55; text-align: left; }
+.psak118 th { padding: 13px 16px; border-bottom: 1px solid var(--line); background: #f0efeb; font-weight: 600; vertical-align: top; }
+.psak118 td { padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+.psak118 tbody tr:last-child td { border-bottom: 0; }
+.psak118 tbody td:first-child { width: 34%; color: var(--ink); font-weight: 500; }
+.psak118 .sources { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.psak118 .sources h2 { margin: 0 0 14px; font: 600 1.1rem/1.3 var(--sans); letter-spacing: 0; }
+.psak118 .sources ul { padding-left: 20px; }
+.psak118 .sources li { margin-bottom: 8px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.psak118 a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 700px) {
+  .psak118 .figure-frame { padding: 12px; }
+  .psak118 .scenario-grid { grid-template-columns: 1fr; }
+}
